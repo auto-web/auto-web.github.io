@@ -10,11 +10,16 @@ Setup a blank Debian server with appropriate partitions.
 
 1. Log into your server
 2. Install the following packages: `git` `python` `python3` `python3-pip`  `mariadb-server` `mariadb-client` `quota` `quotatool`
-3. Install Ansible from PIP: `pip3 install ansible pymysql`
-4. Secure the MySQL installation with the command `mysql_secure_installation`
-5. Edit `/etc/fstab` to add the following to the `/data` partition options (after the defaults `defaults` keyword): `defaults,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0`
-6. Remount and enable quotas: `mount -o remount /data && quotaon -a`
-7. Create Ansible MySQL user: 
+3. Install Ansible from PIP:
+```
+python3 -m venv /opt/ansible pymysql
+source /opt/ansible/bin/activate
+pip install ansible pymysql
+```
+5. Secure the MySQL installation with the command `mysql_secure_installation`
+6. Edit `/etc/fstab` to add the following to the `/data` partition options (after the defaults `defaults` keyword): `defaults,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0`
+7. Remount and enable quotas: `mount -o remount /data && quotaon -a`
+8. Create Ansible MySQL user: 
    1. Login to MySQL prompt as root
    2. Run `CREATE USER ansible@localhost IDENTIFIED BY '...';` make sure to replace `...`with a password.
    3. Run `GRANT ALL PRIVILEGES ON *.* TO 'ansible'@'localhost' WITH GRANT OPTION;`

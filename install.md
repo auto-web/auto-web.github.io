@@ -1,46 +1,105 @@
 # Installing AutoWeb
 
-## Requirements
+Before you begin, read the [requirements](/requirements).
 
-Be sure to read the [requirements](/requirements) hints before beginning.
+All commands are run as `root`.
 
-Setup a blank Debian server with appropriate partitions.
+## 1. Base packages
 
-## Initial Setup
-
-1. Log into your server
-2. Install the following packages: `git` `python` `python3` `python3-pip`  `mariadb-server` `mariadb-client` `quota` `quotatool`
-3. Install Ansible from PIP:
+```bash
+apt install git python3-venv mariadb-server mariadb-client quota
 ```
-python3 -m venv /opt/ansible pymysql
-source /opt/ansible/bin/activate
-pip install ansible pymysql
+
+## 2. Ansible
+
+AutoWeb runs Ansible from a virtual environment in `/opt/ansible`. This path is expected by AutoWeb, do not change it. On Debian 13, `pip` cannot install packages outside a virtual environment.
+
+```bash
+python3 -m venv /opt/ansible
+/opt/ansible/bin/pip install ansible PyMySQL
 ```
-5. Secure the MySQL installation with the command `mysql_secure_installation`
-6. Edit `/etc/fstab` to add the following to the `/data` partition options (after the defaults `defaults` keyword): `defaults,usrjquota=quota.user,grpjquota=quota.group,jqfmt=vfsv0`
-7. Remount and enable quotas: `mount -o remount /data && quotaon -a`
-8. Create Ansible MySQL user: 
-   1. Login to MySQL prompt as root
-   2. Run `CREATE USER ansible@localhost IDENTIFIED BY '...';` make sure to replace `...`with a password.
-   3. Run `GRANT ALL PRIVILEGES ON *.* TO 'ansible'@'localhost' WITH GRANT OPTION;`
 
-## Installation of AutoWeb robot
+## 3. MariaDB
 
-1. Clone the repository to `/opt`, you should end up with a folder named `/opt/autoweb` containing two folders : `interfaces` et `robot`.
-2. Copy `/opt/autoweb/robot/data-exemple` to `/opt/autoweb/robot/data` and edit the file according to your needs. The file is commented to help you change the values accordingly.
-3. Finally, install the software by running the playbook: `ansible-playbook /opt/autoweb/robot/install.yml`
+Secure the installation, then open the MariaDB client:
 
+```bash
+mariadb-secure-installation
+mariadb
+```
 
-## Setup of AutoWeb interface
+In the client, create the user Ansible will use. Replace `...` with a strong password: you will write the same login and password in the configuration (`ansible_mysql_login` and `ansible_mysql_password`, step 6).
 
-The initial AutoWeb interface setup is not (yet) automated.
+```sql
+CREATE USER 'ansible'@'localhost' IDENTIFIED BY '...';
+GRANT ALL PRIVILEGES ON *.* TO 'ansible'@'localhost' WITH GRANT OPTION;
+```
 
-In order to create the initla tables and admin user, execute the two SQL files located in `/opt/autoweb/interface/lib`.
+## 4. Quotas
 
-You can now log into your web interface with the login `admin` and the password `admin`.
+In `/etc/fstab`, add the `usrquota` option to the partition that holds the users' files (`/data` by default), for example:
 
+```
+UUID=...  /data  ext4  defaults,usrquota  0  2
+```
+
+Then enable the quotas:
+
+```bash
+mount -o remount /data
+quotacheck -cum /data
+quotaon -a
+```
+
+If you do not want quotas, skip this step and set `quotas_enabled: false` in the configuration.
+
+## 5. Get AutoWeb
+
+```bash
+git clone https://github.com/auto-web/autoweb.git /opt/autoweb
+```
+
+## 6. Configuration
+
+```bash
+cp -r /opt/autoweb/robot/data-exemple /opt/autoweb/robot/data
+editor /opt/autoweb/robot/data/config.yml
+```
+
+Each setting is described in the [configuration reference](/configuration). At least, set the domain, hostname, IP addresses, e-mail addresses and all the passwords.
+
+The first admin account of the web interface is created from `admin_login` and `admin_email`. Leave `admin_password` empty: you will type this password at the next step, so that it is not stored on disk.
+
+The `robot/data/` folder contains passwords: the installation makes it readable by `root` only.
+
+## 7. Installation
+
+```bash
+cd /opt/autoweb/robot
+read -rs ADMIN_PASSWORD   # type the first admin's password; it is not kept in the shell history
+/opt/ansible/bin/ansible-playbook install.yml -e admin_password="$ADMIN_PASSWORD"
+unset ADMIN_PASSWORD
+```
+
+The installation sets up:
+
+ - Apache, PHP 8.2 to 8.5, and the users' chroot (jail);
+ - Bind9 (DNS) and the wildcard Let's Encrypt certificate;
+ - phpMyAdmin, SFTP and FTP, and the outgoing mail limits;
+ - the web interface, its database, and the first admin account;
+ - the scheduled tasks that apply the actions requested in the interface (every minute) and update the quotas (every 10 minutes).
+
+If the admin password is missing, or if `admin_login` or `admin_email` is invalid, the installation stops with a message explaining what to fix.
+
+## After the installation
+
+ - Admin interface: `https://<domain_users>/admin.php`, log in with `admin_login` and the password you typed.
+ - phpMyAdmin: `https://pma.<domain_users>`.
+
+You can now create accounts: see [Usage](/usage).
 
 ## Troubleshooting
 
-If The installation looks stuck with Jailkit configuration, install it manually: https://olivier.sessink.nl/jailkit/
-
+ - The installation can be run again safely: fix the configuration and re-run the same command.
+ - If a site does not answer, check the services: `systemctl status apache2 named mariadb`.
+ - If the Let's Encrypt certificate cannot be obtained, check that the DNS delegation is in place (see [requirements](/requirements)): `dig NS <domain_users>` must return your server.

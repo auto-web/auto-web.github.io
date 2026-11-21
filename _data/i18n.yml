@@ -1,0 +1,23 @@
+# Menu labels per language. "base" is prepended to the menu links.
+en:
+  html_lang: "en"
+  base: ""
+  skip: "Skip to the content."
+  home: "Home"
+  requirements: "Requirements"
+  install: "Install"
+  configuration: "Configuration"
+  usage: "Usage"
+  update: "Update"
+  other_lang: "Français"
+fr:
+  html_lang: "fr"
+  base: "/fr"
+  skip: "Aller au contenu."
+  home: "Accueil"
+  requirements: "Prérequis"
+  install: "Installation"
+  configuration: "Configuration"
+  usage: "Utilisation"
+  update: "Mise à jour"
+  other_lang: "English"

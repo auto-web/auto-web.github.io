@@ -1,5 +1,14 @@
+{%- assign url_prefix = page.url | slice: 0, 4 -%}
+{%- if url_prefix == "/fr/" -%}
+  {%- assign lang = "fr" -%}
+  {%- assign other_url = page.url | remove_first: "/fr" -%}
+{%- else -%}
+  {%- assign lang = "en" -%}
+  {%- assign other_url = page.url | prepend: "/fr" -%}
+{%- endif -%}
+{%- assign t = site.data.i18n[lang] -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ t.html_lang }}">
   <head>
     <meta charset="UTF-8">
 
@@ -13,14 +22,18 @@
     {% include head-custom.html %}
   </head>
   <body>
-    <a id="skip-to-content" href="#content">Skip to the content.</a>
+    <a id="skip-to-content" href="#content">{{ t.skip }}</a>
 
     <header class="page-header" role="banner">
       <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      <a class="btn" href="/requirements">Requirements</a>
-      <a class="btn" href="/install">Install</a>
-      <a class="btn" href="/update">Update</a>
+      <a class="btn" href="{{ t.base }}/">{{ t.home }}</a>
+      <a class="btn" href="{{ t.base }}/requirements">{{ t.requirements }}</a>
+      <a class="btn" href="{{ t.base }}/install">{{ t.install }}</a>
+      <a class="btn" href="{{ t.base }}/configuration">{{ t.configuration }}</a>
+      <a class="btn" href="{{ t.base }}/usage">{{ t.usage }}</a>
+      <a class="btn" href="{{ t.base }}/update">{{ t.update }}</a>
+      <a class="btn" href="{{ other_url }}">{{ t.other_lang }}</a>
       {% if site.github.is_project_page %}
         <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
       {% endif %}

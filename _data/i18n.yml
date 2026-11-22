@@ -9,6 +9,7 @@ en:
   configuration: "Configuration"
   usage: "Usage"
   update: "Update"
+  development: "Development"
   other_lang: "Français"
 fr:
   html_lang: "fr"
@@ -20,4 +21,5 @@ fr:
   configuration: "Configuration"
   usage: "Utilisation"
   update: "Mise à jour"
+  development: "Développement"
   other_lang: "English"

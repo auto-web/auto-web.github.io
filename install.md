@@ -14,9 +14,11 @@ apt install git python3-venv mariadb-server mariadb-client quota
 
 AutoWeb runs Ansible from a virtual environment in `/opt/ansible`. This path is expected by AutoWeb, do not change it. On Debian 13, `pip` cannot install packages outside a virtual environment.
 
+Ansible 15 or later is needed, for the `ansible.mysql` collection, which the Debian `ansible` package does not include.
+
 ```bash
 python3 -m venv /opt/ansible
-/opt/ansible/bin/pip install ansible PyMySQL
+/opt/ansible/bin/pip install 'ansible>=15' PyMySQL
 ```
 
 ## 3. MariaDB
@@ -68,6 +70,8 @@ editor /opt/autoweb/robot/data/config.yml
 
 Each setting is described in the [configuration reference](/configuration). At least, set the domain, hostname, IP addresses, e-mail addresses and all the passwords.
 
+Check `sftp_port`, the SSH/SFTP port of the users: with the default value (22), the admin SSH of the server must already listen on another port (see [SSH ports](/requirements#ssh-ports)).
+
 The first admin account of the web interface is created from `admin_login` and `admin_email`. Leave `admin_password` empty: you will type this password at the next step, so that it is not stored on disk.
 
 The `robot/data/` folder contains passwords: the installation makes it readable by `root` only.
@@ -101,5 +105,6 @@ You can now create accounts: see [Usage](/usage).
 ## Troubleshooting
 
  - The installation can be run again safely: fix the configuration and re-run the same command.
+ - If the installation stops because the `sftp_port` port is already used, move the admin SSH to another port or choose another `sftp_port` (see [SSH ports](/requirements#ssh-ports)).
  - If a site does not answer, check the services: `systemctl status apache2 named mariadb`.
  - If the Let's Encrypt certificate cannot be obtained, check that the DNS delegation is in place (see [requirements](/requirements)): `dig NS <domain_users>` must return your server.

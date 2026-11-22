@@ -32,11 +32,23 @@ autoweb.vps.example.com.      AAAA  <server IPv6, if any>
 
 `autoweb.example.com` is the `domain_users` setting, and `autoweb.vps.example.com` is the `domain_hostname` setting (see [Configuration](/configuration)).
 
+## SSH ports
+
+Users connect with SSH and SFTP to a dedicated, chrooted SSH server (service `sftp`), on the port set by `sftp_port` (22 by default). The SSH server you use to administer the machine (service `ssh`) cannot share this port. Choose one of these before the installation:
+
+ - keep `sftp_port: 22` for the users, and move the admin SSH to another port (`Port` in `/etc/ssh/sshd_config`);
+ - or keep the admin SSH on port 22, and choose another `sftp_port`, for example 2222.
+
+When moving the admin SSH, open the new port in the firewall and check that you can log in with it before closing your current session.
+
+If the port is already in use, the installation stops. The port is shown to users in the e-mails and in the FAQ.
+
 ## Network
 
  - A public IPv4 address (IPv6 is optional).
  - Open inbound ports:
-   - 22 (SSH and SFTP)
+   - `sftp_port` (22 by default): SSH and SFTP for the users
+   - the admin SSH port of the server
    - 53 TCP and UDP (DNS)
    - 80 and 443 (HTTP and HTTPS)
    - 21 and the FTP passive ports, only if your users need plain FTP

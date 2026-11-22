@@ -48,7 +48,7 @@ AutoWeb génère le login, le sous-domaine, la base de données et les mots de p
 Chaque compte dispose de :
 
  - son site web : `https://<login>.<domain_users>` ;
- - un accès SFTP (hôte `<domain_users>`, port 22), avec son login et son mot de passe ;
+ - un accès SFTP (hôte `<domain_users>`, port `sftp_port`, 22 par défaut), avec son login et son mot de passe ;
  - une base de données MariaDB, également accessible avec phpMyAdmin sur `https://pma.<domain_users>`.
 
 Les accès ne sont pas envoyés automatiquement à la création du compte : c'est un admin qui les envoie, depuis la page du compte.

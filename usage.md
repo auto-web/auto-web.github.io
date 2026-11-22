@@ -48,7 +48,7 @@ AutoWeb generates the login, the subdomain, the database and the passwords. Each
 Each account has the following. An admin sends the access details to the user from the account page (accounts are not e-mailed automatically when created).
 
  - their website: `https://<login>.<domain_users>`;
- - an SFTP access (host `<domain_users>`, port 22) with their login and password;
+ - an SFTP access (host `<domain_users>`, port `sftp_port`, 22 by default) with their login and password;
  - a MariaDB database, also reachable with phpMyAdmin on `https://pma.<domain_users>`.
 
 When connected with SFTP or SSH, users are in a restricted environment (jail): they only see their own web space, and can run usual commands there.

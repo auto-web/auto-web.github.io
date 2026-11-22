@@ -51,6 +51,7 @@ Choisir un mot de passe robuste et différent pour chaque compte.
 | `domain_hostname` | Nom d'hôte du serveur, par exemple `autoweb.vps.example.com`. |
 | `server_ipv4` | Adresse IPv4 publique du serveur. |
 | `server_ipv6` | Adresse IPv6 publique du serveur. Peut rester vide (`""`), mais le paramètre doit exister. |
+| `sftp_port` | Port SSH/SFTP des utilisateurs (22 par défaut). Il ne doit pas être utilisé par le SSH d'administration du serveur : voir [Ports SSH](/fr/requirements#ports-ssh). Il est indiqué aux utilisateurs dans les e-mails et la FAQ. |
 
 Voir [Prérequis](/fr/requirements) pour la délégation DNS correspondante.
 

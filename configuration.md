@@ -51,6 +51,7 @@ Choose a different, strong password for each account.
 | `domain_hostname` | Host name of the server, for example `autoweb.vps.example.com`. |
 | `server_ipv4` | Public IPv4 address of the server. |
 | `server_ipv6` | Public IPv6 address of the server. May be empty (`""`), but the setting must be present. |
+| `sftp_port` | SSH/SFTP port of the users (22 by default). It must not be used by the admin SSH of the server: see [SSH ports](/requirements#ssh-ports). It is shown to users in the e-mails and the FAQ. |
 
 See [Requirements](/requirements) for the DNS delegation these values need.
 

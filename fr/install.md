@@ -14,9 +14,11 @@ apt install git python3-venv mariadb-server mariadb-client quota
 
 AutoWeb exécute Ansible depuis l'environnement virtuel `/opt/ansible` : ce chemin est attendu tel quel, ne pas le changer. Sous Debian 13, `pip` refuse d'installer des paquets en dehors d'un environnement virtuel (PEP 668).
 
+Il faut Ansible 15 ou plus, pour la collection `ansible.mysql`, absente du paquet `ansible` de Debian.
+
 ```bash
 python3 -m venv /opt/ansible
-/opt/ansible/bin/pip install ansible PyMySQL
+/opt/ansible/bin/pip install 'ansible>=15' PyMySQL
 ```
 
 ## 3. MariaDB
@@ -68,6 +70,8 @@ editor /opt/autoweb/robot/data/config.yml
 
 Tous les paramètres sont décrits dans la [référence de configuration](/fr/configuration). Il faut au minimum renseigner le domaine, le nom d'hôte, les adresses IP, les adresses e-mail et tous les mots de passe.
 
+Vérifier `sftp_port`, le port SSH/SFTP des utilisateurs : avec la valeur par défaut (22), le SSH d'administration du serveur doit déjà écouter sur un autre port (voir [Ports SSH](/fr/requirements#ports-ssh)).
+
 Le premier admin de l'interface web est créé avec `admin_login` et `admin_email`. Laisser `admin_password` vide : ce mot de passe est saisi à l'étape suivante, et n'est donc pas stocké sur le disque.
 
 Le dossier `robot/data/` contient les mots de passe : l'installation le réserve à `root`.
@@ -101,5 +105,6 @@ Il ne reste plus qu'à créer les comptes : voir [Utilisation](/fr/usage).
 ## Dépannage
 
  - L'installation peut être relancée sans risque : corriger la configuration, puis relancer la même commande.
+ - Si l'installation s'arrête parce que le port `sftp_port` est déjà utilisé, passer le SSH d'administration sur un autre port, ou choisir un autre `sftp_port` (voir [Ports SSH](/fr/requirements#ports-ssh)).
  - Si un site ne répond pas, vérifier les services : `systemctl status apache2 named mariadb`.
  - Si le certificat Let's Encrypt n'est pas obtenu, vérifier la délégation DNS (voir [prérequis](/fr/requirements)) : `dig NS <domain_users>` doit renvoyer le serveur.

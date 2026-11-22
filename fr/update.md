@@ -6,6 +6,12 @@ Toutes les commandes s'exécutent en `root`.
 
  - Sauvegarder `/opt/autoweb/robot/data` (la configuration), ainsi que les fichiers et les bases de données des utilisateurs.
  - PHP 8.1 et les versions antérieures ne sont plus installés. Les sites qui les utilisent encore doivent passer en PHP 8.2 ou plus, depuis l'interface, avant la mise à jour.
+ - Ansible 15 ou plus est désormais nécessaire (pour la collection `ansible.mysql`). Le mettre à jour avant de rejouer l'installation :
+
+```bash
+/opt/ansible/bin/pip install -U 'ansible>=15' PyMySQL
+/opt/ansible/bin/ansible-galaxy collection list ansible.mysql   # doit afficher la collection
+```
 
 ## Procédure
 
@@ -85,6 +91,12 @@ Pour chaque compte, l'ancien `~/logs` est renommé en `~/logs-old` : l'utilisate
 findmnt -t none -o TARGET,SOURCE,OPTIONS | grep /logs   # une ligne en lecture seule par compte
 systemctl status apache2                                # active (running)
 ```
+
+### Port SSH/SFTP des utilisateurs (`sftp_port`)
+
+Le port SSH/SFTP des utilisateurs se règle maintenant avec `sftp_port` dans la configuration. Sans ce paramètre, le port 22 est conservé, comme avant : rien à faire.
+
+Pour utiliser un autre port, ajouter `sftp_port` dans `/opt/autoweb/robot/data/config.yml` (voir [Configuration](/fr/configuration)), rejouer l'installation, puis ouvrir le port dans le pare-feu. L'installation s'arrête si le port est déjà utilisé par un autre service.
 
 ### Dossier `/opt/autoweb/data` vide
 

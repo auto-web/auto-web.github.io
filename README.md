@@ -8,6 +8,8 @@ It is primarily intended as "hosted-by-a-friend" mass VirtualHost hosting, and c
 
 AutoWeb is made of a PHP web interface and Ansible playbooks, and powers PHP + MariaDB web environments.
 
+![Administration of the user accounts in AutoWeb](/assets/images/screenshots/admin.png)
+
 ## Features
 
  - Automatic installation and configuration of Apache, PHP (FastCGI), MariaDB, Bind9, phpMyAdmin, SFTP and FTP

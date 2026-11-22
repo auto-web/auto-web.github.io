@@ -2,6 +2,8 @@
 
 The web interface is served on `https://<domain_users>`, for example `https://autoweb.example.com`. Its home page links to the user tools, the administration, phpMyAdmin, the password reminder and a FAQ.
 
+![Home page of the web interface](/assets/images/screenshots/home.png)
+
 The interface is in French: the labels shown in the interface are given below in parentheses.
 
 Actions requested in the interface (creating an account, changing a password…) are queued, then applied by AutoWeb within about a minute.
@@ -24,6 +26,8 @@ Above the table:
 
 Click a column header to sort the table, and click it again to reverse the order. The quota bar turns red from 90 % of the quota, and a warning icon shows an exceeded quota.
 
+![Administration page: server status and accounts table](/assets/images/screenshots/admin-stats.png)
+
 For each active account:
 
  - **Modify** (*Modifier*): open the account page (see below).
@@ -39,6 +43,8 @@ Click **Create an account** (*Créer un compte*), then either:
  - fill in the first name, last name, e-mail and description of one person;
  - or upload a CSV file to create many accounts at once. Download `model.csv` from the same page and fill it in. Keep its first line unchanged: `first_name,last_name,email,description`.
 
+![Creating accounts, from a CSV file or by hand](/assets/images/screenshots/newuser.png)
+
 AutoWeb generates the login, the subdomain, the database and the passwords. Each e-mail address can only be used once. New accounts get the default quota (`quotas_default`) and PHP 8.2.
 
 ### Account page
@@ -48,6 +54,8 @@ AutoWeb generates the login, the subdomain, the database and the passwords. Each
  - Change the PHP version of the site: 8.2, 8.3, 8.4 or 8.5.
  - Send the access details to the user by e-mail.
  - Change the password: a new password is generated and e-mailed to the user. It also changes the database password.
+
+![Account page, as seen by an admin](/assets/images/screenshots/account.png)
 
 ### Export
 
@@ -79,4 +87,8 @@ From the home page, **User tools** (*Outils Utilisateur*) (log in with the accou
  - get their access details again by e-mail;
  - change their password (the new one is sent by e-mail).
 
+![User tools: the account page, as seen by the user](/assets/images/screenshots/user-tools.png)
+
 Users who lost their password can also use **Send my password again** (*Renvoi du mot de passe*) on the home page, with their e-mail address.
+
+![Send my password again](/assets/images/screenshots/password.png)

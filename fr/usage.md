@@ -12,7 +12,17 @@ Se connecter sur `https://<domain_users>/admin.php` avec un compte admin.
 
 ### Liste des comptes
 
-La page d'administration liste les comptes actifs et désactivés, avec leur login et leur mot de passe (masqué jusqu'à ce qu'on l'affiche). Elle affiche aussi l'état du serveur : CPU, RAM, charge, uptime et occupation des disques.
+La page d'administration affiche l'état du serveur (CPU, RAM, charge, uptime et occupation des disques), puis le tableau des comptes (**Utilisateurs**) : nom, description, e-mail, login, mot de passe (masqué jusqu'à ce qu'on l'affiche), version PHP, quota utilisé et statut.
+
+Au-dessus du tableau :
+
+ - une recherche sur le nom, l'e-mail, le login ou la description (sans tenir compte des majuscules ni des accents) ;
+ - un filtre par statut : **Actifs** (par défaut), **Inactifs** ou **Tous les statuts** ;
+ - un filtre par version PHP ;
+ - **Quota dépassé**, pour n'afficher que les comptes qui dépassent leur quota ;
+ - **Colonnes**, pour choisir les colonnes affichées. Ce choix est gardé dans le navigateur d'une visite à l'autre.
+
+Un clic sur l'en-tête d'une colonne trie le tableau, un second clic inverse l'ordre. La barre de quota passe au rouge à partir de 90 % du quota, et une icône d'alerte signale un quota dépassé.
 
 Pour chaque compte actif :
 
@@ -20,7 +30,7 @@ Pour chaque compte actif :
  - **Réparer** : réapplique la configuration du compte (site web, jail, base de données, logs). Utile quand un site ne fonctionne plus, par exemple si l'utilisateur a abîmé ses dossiers. **Réparer tous les comptes** fait de même pour l'ensemble des comptes.
  - **Désactiver** : met le site hors ligne, en conservant ses fichiers et ses bases de données.
 
-Un compte désactivé peut être réactivé (**Réactiver**).
+Les comptes désactivés sont dans le même tableau (filtre **Inactifs** ou **Tous les statuts**), avec un bouton **Réactiver**.
 
 ### Création des comptes
 

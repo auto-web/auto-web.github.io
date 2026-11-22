@@ -12,7 +12,17 @@ Open `https://<domain_users>/admin.php` and log in with an admin account.
 
 ### Accounts list
 
-The administration page lists active and inactive accounts, with their login and password (hidden until you show them). It also shows the server status: CPU, RAM, load, uptime and disk usage.
+The administration page shows the server status (CPU, RAM, load, uptime and disk usage), then a table of the accounts (*Utilisateurs*): name, description, e-mail, login, password (hidden until you show it), PHP version, quota usage and status.
+
+Above the table:
+
+ - a search field, on the name, e-mail, login or description (case and accents are ignored);
+ - a status filter: active accounts (*Actifs*, the default), inactive accounts (*Inactifs*) or all (*Tous les statuts*);
+ - a PHP version filter;
+ - **Quota exceeded** (*Quota dépassé*), to show only the accounts over their quota;
+ - **Columns** (*Colonnes*), to choose the columns shown. The choice is kept in your browser between visits.
+
+Click a column header to sort the table, and click it again to reverse the order. The quota bar turns red from 90 % of the quota, and a warning icon shows an exceeded quota.
 
 For each active account:
 
@@ -20,7 +30,7 @@ For each active account:
  - **Repair** (*Réparer*): apply the account setup again (website, jail, database, logs). Use it when a site no longer works, for example after the user broke their folders. **Repair all accounts** (*Réparer tous les comptes*) does the same for every account.
  - **Deactivate** (*Désactiver*): put the site offline. Files and databases are kept.
 
-Inactive accounts can be **reactivated** (*Réactiver*).
+Inactive accounts are in the same table (status filter *Inactifs* or *Tous les statuts*), with a **Reactivate** (*Réactiver*) button.
 
 ### Creating accounts
 

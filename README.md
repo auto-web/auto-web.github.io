@@ -21,10 +21,10 @@ AutoWeb is made of a PHP web interface and Ansible playbooks, and powers PHP + M
  - Each user can read the access and error logs of their site, without being able to delete or alter them
  - Multiple admins (e.g. teachers) can read the databases of all users
  - Server status panel: CPU, RAM, load, disks
+ - Web interface, FAQ and e-mails in English or French
 
 ## Limitations
 
  - User passwords are stored in plain text in the AutoWeb database, so that they can be sent again to users who lost them.
  - Admins have read access to the users' databases, but not to their files or logs.
- - The web interface and the e-mails sent to users are in French only (unless you change the files).
  - AutoWeb expects a dedicated server or virtual container: it takes over the Apache, Bind9 and MariaDB configuration.

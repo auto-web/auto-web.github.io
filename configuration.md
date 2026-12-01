@@ -1,6 +1,6 @@
 # Configuration
 
-AutoWeb is configured in `/opt/autoweb/robot/data/config.yml`, created from the commented example `/opt/autoweb/robot/data-exemple/config.yml` during the [installation](/install).
+AutoWeb is configured in `/opt/autoweb/robot/data/config.yml`, created from the commented example `/opt/autoweb/robot/data-example/config.yml` during the [installation](/install).
 
 After changing a setting, run the installation again to apply it (see [Update](/update)):
 
@@ -28,11 +28,18 @@ Choose a different, strong password for each account.
 | `admin_email` | E-mail address of the first admin. It is also the contact address shown by the outgoing mail limiter. |
 | `admin_password` | Leave empty, and give the password when running the installation: `-e admin_password='...'`. It is only needed as long as no admin exists. |
 
+## Web interface
+
+| Setting | Description |
+|---|---|
+| `interface_language` | Language of the web interface, of its FAQ and of the e-mails sent to users: `en` (English) or `fr` (French). English when the setting is missing. |
+| `jobs_retention_days` | How long finished jobs (done or failed) are kept, in days. Jobs to do or running are never deleted. `0`: keep everything. |
+
 ## Password reminder form
 
 | Setting | Description |
 |---|---|
-| `captcha_pubkey` | Google reCAPTCHA site key displayed on the "send my password again" page. |
+| `captcha_pubkey` | Google reCAPTCHA site key displayed on the "Password reminder" page. |
 
 ## File system and quotas
 

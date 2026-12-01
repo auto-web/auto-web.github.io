@@ -1,6 +1,6 @@
 # Configuration
 
-AutoWeb se configure dans `/opt/autoweb/robot/data/config.yml`, copié depuis l'exemple commenté `/opt/autoweb/robot/data-exemple/config.yml` lors de l'[installation](/fr/install).
+AutoWeb se configure dans `/opt/autoweb/robot/data/config.yml`, copié depuis l'exemple commenté `/opt/autoweb/robot/data-example/config.yml` lors de l'[installation](/fr/install).
 
 Après la modification d'un paramètre, rejouer l'installation pour l'appliquer (voir [Mise à jour](/fr/update)) :
 
@@ -27,6 +27,13 @@ Choisir un mot de passe robuste et différent pour chaque compte.
 | `admin_login` | Login du premier admin de l'interface web : lettres minuscules et chiffres uniquement, 32 caractères maximum. |
 | `admin_email` | E-mail du premier admin. C'est aussi l'adresse de contact affichée par le limiteur d'e-mails sortants. |
 | `admin_password` | Laisser vide, et donner le mot de passe au lancement de l'installation : `-e admin_password='...'`. Il ne sert que tant qu'aucun admin n'existe. |
+
+## Interface web
+
+| Paramètre | Description |
+|---|---|
+| `interface_language` | Langue de l'interface web, de sa FAQ et des e-mails envoyés aux utilisateurs : `en` (anglais) ou `fr` (français). Anglais si le paramètre est absent. |
+| `jobs_retention_days` | Durée de conservation des tâches terminées (réussies ou en échec), en jours. Les tâches à faire ou en cours ne sont jamais supprimées. `0` : tout garder. |
 
 ## Formulaire de renvoi du mot de passe
 

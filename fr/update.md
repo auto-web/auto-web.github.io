@@ -13,6 +13,12 @@ Toutes les commandes s'exécutent en `root`.
 /opt/ansible/bin/ansible-galaxy collection list ansible.mysql   # doit afficher la collection
 ```
 
+ - L'interface web, sa FAQ et les e-mails sont maintenant traduits, et sont **en anglais par défaut**. Les serveurs installés avant étaient en français : pour garder le français, ajouter dans `/opt/autoweb/robot/data/config.yml`, avant de rejouer l'installation :
+
+```yaml
+interface_language: "fr"
+```
+
 ## Procédure
 
 Le playbook d'installation est idempotent : pour mettre à jour, on récupère le nouveau code et on le rejoue.

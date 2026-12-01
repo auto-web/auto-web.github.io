@@ -57,9 +57,48 @@ Then open https://autoweb.localhost:8443/admin.php, accept the self-signed certi
 | `development/incus.sh reset` | back to the snapshot `installed`: fresh installation, no accounts |
 | `development/incus.sh shell` | root shell in the machine |
 | `development/incus.sh destroy` | deletes the machine and its snapshots |
+| `development/incus.sh check` | checks the services (Apache, MariaDB, DNS, SFTP, cron, no failed unit) and the admin page (authentication, assets, internal files not served) |
+| `development/incus.sh check-account` | creates an account from the interface as an admin does, waits for the robot, then checks the unix user, its PHP site and its read-only logs |
 
 `sync` does not delete in the machine the files deleted locally: use `reset`, or `destroy` then `up`.
 
 Robot logs, after an action in the interface: `incus exec autoweb-dev -- journalctl -u cron`.
 
+### Installation test in the CI
+
+The GitHub Actions workflow `install` runs `up`, `check` and `check-account` on a runner. It takes about 15 minutes, so it only runs when started by hand: in the Actions tab of GitHub (install > Run workflow, then choose the branch), or with `gh workflow run install.yml --ref <branch>`.
+
+### Quotas
+
 To test the quotas, the same machine can be a virtual machine with a dedicated disk: `incus launch images:debian/13 autoweb-dev --vm` (not done by the script).
+
+## Translations
+
+The texts are written in English in the code, and translated with gettext. The language of a server is `interface_language` in its configuration (English when missing).
+
+### Texts in the code
+
+ - PHP: `_('Text')`, with `sprintf()` for the values: `sprintf(_('Line %d'), $line)`.
+ - Twig templates: `{{ 'Text'|trans }}`, with `format()` for the values: `{{ 'Hello %s %s,'|trans|format(user.first_name, user.last_name) }}`.
+ - FAQ: the questions are in `interface/faq.ini`, one INI section per question (`section`, `question`, `answer`), in display order. Their texts are in English, and are translated like the others.
+
+### Updating the translations
+
+The translations are in `interface/locale/`: `autoweb.pot` holds all the texts in English, and `<language>/LC_MESSAGES/autoweb.po` their translations. The compiled `.mo` files are not versioned: `install.yml` generates them.
+
+After a change of the texts (code, templates or `faq.ini`), generate the files again in the development machine, then get them back:
+
+```bash
+development/incus.sh sync --tags interface
+incus exec autoweb-dev -- /opt/autoweb/development/update-translations.sh
+incus file pull autoweb-dev/opt/autoweb/interface/locale/autoweb.pot interface/locale/
+incus file pull autoweb-dev/opt/autoweb/interface/locale/fr/LC_MESSAGES/autoweb.po interface/locale/fr/LC_MESSAGES/
+```
+
+Then, in each `.po`, translate the new texts (empty `msgstr`) and check the ones marked `fuzzy` (remove the `#, fuzzy` line once done). `development/incus.sh sync --tags interface` compiles the translations again to see the result.
+
+The CI runs `development/update-translations.sh --check`, which fails when `autoweb.pot` is not up to date, or when a `.po` has a missing, untranslated or `fuzzy` text.
+
+### Adding a language
+
+Copy `interface/locale/autoweb.pot` to `interface/locale/<language>/LC_MESSAGES/autoweb.po`, fill in its header (`Language`, `Plural-Forms`, `charset=UTF-8`) and translate it. Then add the language and its system locale to `AUTOWEB_LOCALES` in `interface/lib/I18n.php`, and to the task "Generate the locales of the translations" of `robot/roles/install/tasks/autoweb.yml`.

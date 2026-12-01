@@ -21,10 +21,10 @@ AutoWeb est écrit en PHP (l'interface web) et en Ansible (les playbooks), et fo
  - Chaque utilisateur consulte les logs d'accès et d'erreurs de son site, sans pouvoir les supprimer ni les modifier
  - Plusieurs admins (des enseignants, par exemple) peuvent consulter les bases de données de tous les utilisateurs
  - État du serveur en un coup d'œil : CPU, RAM, charge, disques
+ - Interface web, FAQ et e-mails en anglais ou en français
 
 ## Limites
 
  - Les mots de passe des utilisateurs sont stockés en clair dans la base d'AutoWeb, pour pouvoir les renvoyer à ceux qui les ont oubliés.
  - Les admins peuvent lire les bases de données des utilisateurs, mais pas leurs fichiers ni leurs logs.
- - L'interface web et les e-mails envoyés aux utilisateurs n'existent qu'en français (à moins de modifier les fichiers).
  - AutoWeb a besoin d'un serveur dédié ou d'un conteneur virtuel à lui seul : il prend la main sur la configuration d'Apache, de Bind9 et de MariaDB.

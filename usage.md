@@ -4,7 +4,7 @@ The web interface is served on `https://<domain_users>`, for example `https://au
 
 ![Home page of the web interface](/assets/images/screenshots/home.png)
 
-The interface is in French: the labels shown in the interface are given below in parentheses.
+The labels in bold below are those of the interface in English (`interface_language`).
 
 Actions requested in the interface (creating an account, changing a password…) are queued, then applied by AutoWeb within about a minute.
 
@@ -14,15 +14,15 @@ Open `https://<domain_users>/admin.php` and log in with an admin account.
 
 ### Accounts list
 
-The administration page shows the server status (CPU, RAM, load, uptime and disk usage), then a table of the accounts (*Utilisateurs*): name, description, e-mail, login, password (hidden until you show it), PHP version, quota usage and status.
+The administration page shows the server status (CPU, RAM, load, uptime and disk usage), then a table of the accounts (**Users**): name, description, e-mail, login, password (hidden until you show it), PHP version, quota usage and status.
 
 Above the table:
 
  - a search field, on the name, e-mail, login or description (case and accents are ignored);
- - a status filter: active accounts (*Actifs*, the default), inactive accounts (*Inactifs*) or all (*Tous les statuts*);
+ - a status filter: **Active accounts** (the default, with the accounts being created), **Inactive accounts**, **Accounts being created** or **All the statuses**;
  - a PHP version filter;
- - **Quota exceeded** (*Quota dépassé*), to show only the accounts over their quota;
- - **Columns** (*Colonnes*), to choose the columns shown. The choice is kept in your browser between visits.
+ - **Quota exceeded**, to show only the accounts over their quota;
+ - **Columns**, to choose the columns shown. The choice is kept in your browser between visits.
 
 Click a column header to sort the table, and click it again to reverse the order. The quota bar turns red from 90 % of the quota, and a warning icon shows an exceeded quota.
 
@@ -30,22 +30,26 @@ Click a column header to sort the table, and click it again to reverse the order
 
 For each active account:
 
- - **Modify** (*Modifier*): open the account page (see below).
- - **Repair** (*Réparer*): apply the account setup again (website, jail, database, logs). Use it when a site no longer works, for example after the user broke their folders. **Repair all accounts** (*Réparer tous les comptes*) does the same for every account.
- - **Deactivate** (*Désactiver*): put the site offline. Files and databases are kept.
+ - **Edit**: open the account page (see below).
+ - **Repair**: apply the account setup again (website, jail, database, logs). Use it when a site no longer works, for example after the user broke their folders. **Repair all the accounts** does the same for every account.
+ - **Disable**: put the site offline. Files and databases are kept.
 
-Inactive accounts are in the same table (status filter *Inactifs* or *Tous les statuts*), with a **Reactivate** (*Réactiver*) button.
+Inactive accounts are in the same table (status filter **Inactive accounts** or **All the statuses**), with a **Reactivate** button.
+
+A new account stays **Being created** until the robot has really created it on the server. If the creation failed, **Start the creation again** starts it again for this account, and **Start the pending creations again**, above the table, for all the accounts being created.
 
 ### Creating accounts
 
-Click **Create an account** (*Créer un compte*), then either:
+Click **Create an account**, then either:
 
  - fill in the first name, last name, e-mail and description of one person;
  - or upload a CSV file to create many accounts at once. Download `model.csv` from the same page and fill it in. Keep its first line unchanged: `first_name,last_name,email,description`.
 
 ![Creating accounts, from a CSV file or by hand](/assets/images/screenshots/newuser.png)
 
-AutoWeb generates the login, the subdomain, the database and the passwords. Each e-mail address can only be used once. New accounts get the default quota (`quotas_default`) and PHP 8.2.
+If a line is invalid (missing first or last name, invalid or already used e-mail), no account is created: the errors are shown line by line, so that you can fix the file and try again.
+
+AutoWeb generates the login, the subdomain, the database and the passwords. Each e-mail address can only be used once, and logins reserved by the server (`root`, `mysql`, `ansible`…, and existing system users) are never given. New accounts get the default quota (`quotas_default`) and PHP 8.2.
 
 ### Account page
 
@@ -59,7 +63,7 @@ AutoWeb generates the login, the subdomain, the database and the passwords. Each
 
 ### Export
 
-**Export** (*Exporter*) downloads a CSV file of the active accounts. Admin accounts and inactive accounts are not included.
+**Export (except admins and inactive accounts)** downloads a CSV file of the active accounts. Admin accounts and inactive accounts are not included.
 
 ## For users
 
@@ -81,7 +85,7 @@ When connected with SFTP or SSH, users are in a restricted environment (jail): t
 
 ### User tools
 
-From the home page, **User tools** (*Outils Utilisateur*) (log in with the account login and password) lets users:
+From the home page, **User tools** (log in with the account login and password) lets users:
 
  - change the PHP version of their site;
  - get their access details again by e-mail;
@@ -89,6 +93,6 @@ From the home page, **User tools** (*Outils Utilisateur*) (log in with the accou
 
 ![User tools: the account page, as seen by the user](/assets/images/screenshots/user-tools.png)
 
-Users who lost their password can also use **Send my password again** (*Renvoi du mot de passe*) on the home page, with their e-mail address.
+Users who lost their password can also use **Password reminder** on the home page, with their e-mail address.
 
-![Send my password again](/assets/images/screenshots/password.png)
+![Password reminder](/assets/images/screenshots/password.png)

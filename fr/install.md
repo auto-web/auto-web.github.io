@@ -64,13 +64,15 @@ git clone https://github.com/auto-web/autoweb.git /opt/autoweb
 ## 6. Configuration
 
 ```bash
-cp -r /opt/autoweb/robot/data-exemple /opt/autoweb/robot/data
+cp -r /opt/autoweb/robot/data-example /opt/autoweb/robot/data
 editor /opt/autoweb/robot/data/config.yml
 ```
 
 Tous les paramètres sont décrits dans la [référence de configuration](/fr/configuration). Il faut au minimum renseigner le domaine, le nom d'hôte, les adresses IP, les adresses e-mail et tous les mots de passe.
 
 Vérifier `sftp_port`, le port SSH/SFTP des utilisateurs : avec la valeur par défaut (22), le SSH d'administration du serveur doit déjà écouter sur un autre port (voir [Ports SSH](/fr/requirements#ports-ssh)).
+
+Choisir la langue de l'interface web, de sa FAQ et des e-mails avec `interface_language` : `fr` pour le français, anglais sinon.
 
 Le premier admin de l'interface web est créé avec `admin_login` et `admin_email`. Laisser `admin_password` vide : ce mot de passe est saisi à l'étape suivante, et n'est donc pas stocké sur le disque.
 

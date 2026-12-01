@@ -19,7 +19,7 @@ La page d'administration affiche l'état du serveur (CPU, RAM, charge, uptime et
 Au-dessus du tableau :
 
  - une recherche sur le nom, l'e-mail, le login ou la description (sans tenir compte des majuscules ni des accents) ;
- - un filtre par statut : **Actifs** (par défaut), **Inactifs** ou **Tous les statuts** ;
+ - un filtre par statut : **Actifs** (par défaut, avec les comptes en création), **Inactifs**, **En création** ou **Tous les statuts** ;
  - un filtre par version PHP ;
  - **Quota dépassé**, pour n'afficher que les comptes qui dépassent leur quota ;
  - **Colonnes**, pour choisir les colonnes affichées. Ce choix est gardé dans le navigateur d'une visite à l'autre.
@@ -36,6 +36,8 @@ Pour chaque compte actif :
 
 Les comptes désactivés sont dans le même tableau (filtre **Inactifs** ou **Tous les statuts**), avec un bouton **Réactiver**.
 
+Un nouveau compte reste **En création** tant que le robot ne l'a pas réellement créé sur le serveur. Si la création a échoué, **Relancer la création** la relance pour ce compte, et **Relancer les créations en attente**, au-dessus du tableau, pour tous les comptes en création.
+
 ### Création des comptes
 
 Cliquer sur **Créer un compte**, puis au choix :
@@ -45,7 +47,9 @@ Cliquer sur **Créer un compte**, puis au choix :
 
 ![Création de comptes, à partir d'un fichier CSV ou manuellement](/assets/images/screenshots/newuser.png)
 
-AutoWeb génère le login, le sous-domaine, la base de données et les mots de passe. Une adresse e-mail ne peut servir qu'à un seul compte. Les nouveaux comptes ont le quota par défaut (`quotas_default`) et PHP 8.2.
+Si une ligne est invalide (prénom ou nom manquant, e-mail invalide ou déjà utilisé), aucun compte n'est créé : les erreurs s'affichent ligne par ligne, pour corriger le fichier avant de recommencer.
+
+AutoWeb génère le login, le sous-domaine, la base de données et les mots de passe. Une adresse e-mail ne peut servir qu'à un seul compte, et les logins réservés au serveur (`root`, `mysql`, `ansible`…, et les utilisateurs système existants) ne sont jamais attribués. Les nouveaux comptes ont le quota par défaut (`quotas_default`) et PHP 8.2.
 
 ### Page d'un compte
 

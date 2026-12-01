@@ -13,6 +13,12 @@ All commands are run as `root`.
 /opt/ansible/bin/ansible-galaxy collection list ansible.mysql   # must list the collection
 ```
 
+ - The web interface, its FAQ and the e-mails are now translated, and are **in English by default**. Servers installed before were in French: to keep French, add to `/opt/autoweb/robot/data/config.yml`, before running the installation again:
+
+```yaml
+interface_language: "fr"
+```
+
 ## Procedure
 
 The installation can be run several times: to update, get the new code and run it again.

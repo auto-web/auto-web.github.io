@@ -2,7 +2,7 @@
 
 L'interface web est accessible sur `https://<domain_users>`, par exemple `https://autoweb.example.com`. Sa page d'accueil donne accès aux outils utilisateur, à l'administration, à phpMyAdmin, au renvoi du mot de passe et à une FAQ.
 
-![Page d'accueil de l'interface web](/assets/images/screenshots/home.png)
+![Page d'accueil de l'interface web](/assets/images/screenshots/fr/home.png)
 
 Les libellés en gras ci-dessous sont ceux des boutons de l'interface.
 
@@ -26,7 +26,7 @@ Au-dessus du tableau :
 
 Un clic sur l'en-tête d'une colonne trie le tableau, un second clic inverse l'ordre. La barre de quota passe au rouge à partir de 90 % du quota, et une icône d'alerte signale un quota dépassé.
 
-![Page d'administration : état du serveur et tableau des comptes](/assets/images/screenshots/admin-stats.png)
+![Page d'administration : état du serveur et tableau des comptes](/assets/images/screenshots/fr/admin-stats.png)
 
 Pour chaque compte actif :
 
@@ -45,7 +45,7 @@ Cliquer sur **Créer un compte**, puis au choix :
  - remplir le prénom, le nom, l'e-mail et la description d'une personne ;
  - ou envoyer un fichier CSV pour créer plusieurs comptes d'un coup. Le modèle `model.csv` se télécharge sur la même page ; sa première ligne doit rester telle quelle : `first_name,last_name,email,description`.
 
-![Création de comptes, à partir d'un fichier CSV ou manuellement](/assets/images/screenshots/newuser.png)
+![Création de comptes, à partir d'un fichier CSV ou manuellement](/assets/images/screenshots/fr/newuser.png)
 
 Si une ligne est invalide (prénom ou nom manquant, e-mail invalide ou déjà utilisé), aucun compte n'est créé : les erreurs s'affichent ligne par ligne, pour corriger le fichier avant de recommencer.
 
@@ -59,7 +59,7 @@ AutoWeb génère le login, le sous-domaine, la base de données et les mots de p
  - Envoi des accès à l'utilisateur par e-mail.
  - Changement du mot de passe : un nouveau mot de passe est généré et envoyé par e-mail à l'utilisateur. Celui de la base de données change aussi.
 
-![Page d'un compte, vue par un admin](/assets/images/screenshots/account.png)
+![Page d'un compte, vue par un admin](/assets/images/screenshots/fr/account.png)
 
 ### Export
 
@@ -93,8 +93,8 @@ Sur la page d'accueil, **Outils Utilisateur** (connexion avec le login et le mot
  - recevoir à nouveau ses accès par e-mail ;
  - changer son mot de passe (le nouveau est envoyé par e-mail).
 
-![Outils utilisateur : la page du compte, vue par l'utilisateur](/assets/images/screenshots/user-tools.png)
+![Outils utilisateur : la page du compte, vue par l'utilisateur](/assets/images/screenshots/fr/user-tools.png)
 
 Un utilisateur qui a oublié son mot de passe peut aussi se le faire renvoyer depuis **Renvoi du mot de passe**, sur la page d'accueil, en saisissant son adresse e-mail.
 
-![Renvoi du mot de passe](/assets/images/screenshots/password.png)
+![Renvoi du mot de passe](/assets/images/screenshots/fr/password.png)

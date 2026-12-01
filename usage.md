@@ -2,7 +2,7 @@
 
 The web interface is served on `https://<domain_users>`, for example `https://autoweb.example.com`. Its home page links to the user tools, the administration, phpMyAdmin, the password reminder and a FAQ.
 
-![Home page of the web interface](/assets/images/screenshots/home.png)
+![Home page of the web interface](/assets/images/screenshots/en/home.png)
 
 The labels in bold below are those of the interface in English (`interface_language`).
 
@@ -26,7 +26,7 @@ Above the table:
 
 Click a column header to sort the table, and click it again to reverse the order. The quota bar turns red from 90 % of the quota, and a warning icon shows an exceeded quota.
 
-![Administration page: server status and accounts table](/assets/images/screenshots/admin-stats.png)
+![Administration page: server status and accounts table](/assets/images/screenshots/en/admin-stats.png)
 
 For each active account:
 
@@ -45,7 +45,7 @@ Click **Create an account**, then either:
  - fill in the first name, last name, e-mail and description of one person;
  - or upload a CSV file to create many accounts at once. Download `model.csv` from the same page and fill it in. Keep its first line unchanged: `first_name,last_name,email,description`.
 
-![Creating accounts, from a CSV file or by hand](/assets/images/screenshots/newuser.png)
+![Creating accounts, from a CSV file or by hand](/assets/images/screenshots/en/newuser.png)
 
 If a line is invalid (missing first or last name, invalid or already used e-mail), no account is created: the errors are shown line by line, so that you can fix the file and try again.
 
@@ -59,7 +59,7 @@ AutoWeb generates the login, the subdomain, the database and the passwords. Each
  - Send the access details to the user by e-mail.
  - Change the password: a new password is generated and e-mailed to the user. It also changes the database password.
 
-![Account page, as seen by an admin](/assets/images/screenshots/account.png)
+![Account page, as seen by an admin](/assets/images/screenshots/en/account.png)
 
 ### Export
 
@@ -91,8 +91,8 @@ From the home page, **User tools** (log in with the account login and password) 
  - get their access details again by e-mail;
  - change their password (the new one is sent by e-mail).
 
-![User tools: the account page, as seen by the user](/assets/images/screenshots/user-tools.png)
+![User tools: the account page, as seen by the user](/assets/images/screenshots/en/user-tools.png)
 
 Users who lost their password can also use **Password reminder** on the home page, with their e-mail address.
 
-![Password reminder](/assets/images/screenshots/password.png)
+![Password reminder](/assets/images/screenshots/en/password.png)

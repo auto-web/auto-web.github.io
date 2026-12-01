@@ -8,7 +8,7 @@ Elle est d'abord pensée pour l'hébergement « entre amis » : une personne fai
 
 AutoWeb est écrit en PHP (l'interface web) et en Ansible (les playbooks), et fournit des environnements web PHP + MariaDB.
 
-![Administration des comptes dans AutoWeb](/assets/images/screenshots/admin.png)
+![Administration des comptes dans AutoWeb](/assets/images/screenshots/fr/admin.png)
 
 ## Fonctionnalités
 
